@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.btnAddStudent = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.pictureBox10 = new System.Windows.Forms.PictureBox();
             this.pictureBox9 = new System.Windows.Forms.PictureBox();
@@ -70,6 +69,7 @@
             this.cmbFilterGrade = new System.Windows.Forms.ComboBox();
             this.txtSearchStudent = new System.Windows.Forms.TextBox();
             this.pictureBox12 = new System.Windows.Forms.PictureBox();
+            this.btnAddStudent = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox10)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).BeginInit();
@@ -88,20 +88,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.picSearchIcon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).BeginInit();
             this.SuspendLayout();
-            // 
-            // btnAddStudent
-            // 
-            this.btnAddStudent.BackColor = System.Drawing.SystemColors.HotTrack;
-            this.btnAddStudent.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btnAddStudent.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAddStudent.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnAddStudent.Location = new System.Drawing.Point(884, 17);
-            this.btnAddStudent.Name = "btnAddStudent";
-            this.btnAddStudent.Size = new System.Drawing.Size(257, 48);
-            this.btnAddStudent.TabIndex = 26;
-            this.btnAddStudent.Text = "Add Student";
-            this.btnAddStudent.UseVisualStyleBackColor = false;
-            this.btnAddStudent.Click += new System.EventHandler(this.btnAddStudent_Click);
             // 
             // panel1
             // 
@@ -567,6 +553,20 @@
             this.pictureBox12.TabIndex = 26;
             this.pictureBox12.TabStop = false;
             // 
+            // btnAddStudent
+            // 
+            this.btnAddStudent.BackColor = System.Drawing.SystemColors.HotTrack;
+            this.btnAddStudent.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnAddStudent.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddStudent.ForeColor = System.Drawing.SystemColors.Control;
+            this.btnAddStudent.Location = new System.Drawing.Point(884, 17);
+            this.btnAddStudent.Name = "btnAddStudent";
+            this.btnAddStudent.Size = new System.Drawing.Size(257, 48);
+            this.btnAddStudent.TabIndex = 26;
+            this.btnAddStudent.Text = "Add Student";
+            this.btnAddStudent.UseVisualStyleBackColor = false;
+            this.btnAddStudent.Click += new System.EventHandler(this.btnAddStudent_Click);
+            // 
             // RegistrarStudentManagement
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -603,8 +603,6 @@
         }
 
         #endregion
-        private System.Windows.Forms.PictureBox pictureBox12;
-        private System.Windows.Forms.Button btnAddStudent;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.PictureBox pictureBox10;
         private System.Windows.Forms.PictureBox pictureBox9;
@@ -645,5 +643,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Grade;
         private System.Windows.Forms.DataGridViewTextBoxColumn Section;
         private System.Windows.Forms.DataGridViewTextBoxColumn Status;
+        private System.Windows.Forms.PictureBox pictureBox12;
+        private System.Windows.Forms.Button btnAddStudent;
     }
 }

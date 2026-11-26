@@ -1,4 +1,5 @@
-﻿CREATE DATABASE EnrollmentDB;
+﻿ +
+    CREATE DATABASE EnrollmentDB;
 
 
 USE EnrollmentDB;

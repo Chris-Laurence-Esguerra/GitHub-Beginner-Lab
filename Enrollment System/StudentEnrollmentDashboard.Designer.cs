@@ -335,7 +335,7 @@
             this.lblSurnameStudentdashboard.AutoSize = true;
             this.lblSurnameStudentdashboard.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSurnameStudentdashboard.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.lblSurnameStudentdashboard.Location = new System.Drawing.Point(759, 65);
+            this.lblSurnameStudentdashboard.Location = new System.Drawing.Point(995, 65);
             this.lblSurnameStudentdashboard.Name = "lblSurnameStudentdashboard";
             this.lblSurnameStudentdashboard.Size = new System.Drawing.Size(125, 20);
             this.lblSurnameStudentdashboard.TabIndex = 13;
@@ -346,7 +346,7 @@
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label4.Location = new System.Drawing.Point(767, 30);
+            this.label4.Location = new System.Drawing.Point(1003, 30);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(119, 20);
             this.label4.TabIndex = 12;
@@ -355,7 +355,7 @@
             // pictureBox11
             // 
             this.pictureBox11.Image = global::Enrollment_System.Properties.Resources.download__21_;
-            this.pictureBox11.Location = new System.Drawing.Point(649, 26);
+            this.pictureBox11.Location = new System.Drawing.Point(885, 26);
             this.pictureBox11.Name = "pictureBox11";
             this.pictureBox11.Size = new System.Drawing.Size(104, 74);
             this.pictureBox11.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;

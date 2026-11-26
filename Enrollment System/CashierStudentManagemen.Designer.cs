@@ -55,8 +55,6 @@
             this.panel3 = new System.Windows.Forms.Panel();
             this.btnSearchStudent = new System.Windows.Forms.PictureBox();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.btnNext = new System.Windows.Forms.Button();
-            this.btnPagenumber = new System.Windows.Forms.Button();
             this.btnPrev = new System.Windows.Forms.Button();
             this.dataGridView1studentmanagement = new System.Windows.Forms.DataGridView();
             this.StudentNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -65,7 +63,8 @@
             this.Balance = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Status = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Actions = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvStudentManagement = new System.Windows.Forms.ComboBox();
+            this.btnPagenumber = new System.Windows.Forms.Button();
+            this.btnNext = new System.Windows.Forms.Button();
             this.cmbFilterBalance = new System.Windows.Forms.ComboBox();
             this.txtSearchStudent = new System.Windows.Forms.TextBox();
             this.panel1.SuspendLayout();
@@ -379,7 +378,6 @@
             this.panel3.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.panel3.Controls.Add(this.btnSearchStudent);
             this.panel3.Controls.Add(this.panel4);
-            this.panel3.Controls.Add(this.dgvStudentManagement);
             this.panel3.Controls.Add(this.cmbFilterBalance);
             this.panel3.Controls.Add(this.txtSearchStudent);
             this.panel3.Location = new System.Drawing.Point(243, 130);
@@ -410,29 +408,6 @@
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(1124, 448);
             this.panel4.TabIndex = 9;
-            // 
-            // btnNext
-            // 
-            this.btnNext.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnNext.Location = new System.Drawing.Point(1059, 394);
-            this.btnNext.Name = "btnNext";
-            this.btnNext.Size = new System.Drawing.Size(37, 37);
-            this.btnNext.TabIndex = 14;
-            this.btnNext.Text = ">";
-            this.btnNext.UseVisualStyleBackColor = true;
-            this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
-            // 
-            // btnPagenumber
-            // 
-            this.btnPagenumber.BackColor = System.Drawing.Color.LightSalmon;
-            this.btnPagenumber.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPagenumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPagenumber.Location = new System.Drawing.Point(1000, 392);
-            this.btnPagenumber.Name = "btnPagenumber";
-            this.btnPagenumber.Size = new System.Drawing.Size(53, 39);
-            this.btnPagenumber.TabIndex = 13;
-            this.btnPagenumber.Text = "1";
-            this.btnPagenumber.UseVisualStyleBackColor = false;
             // 
             // btnPrev
             // 
@@ -499,21 +474,34 @@
             this.Actions.MinimumWidth = 6;
             this.Actions.Name = "Actions";
             // 
-            // dgvStudentManagement
+            // btnPagenumber
             // 
-            this.dgvStudentManagement.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dgvStudentManagement.FormattingEnabled = true;
-            this.dgvStudentManagement.Location = new System.Drawing.Point(935, 17);
-            this.dgvStudentManagement.Name = "dgvStudentManagement";
-            this.dgvStudentManagement.Size = new System.Drawing.Size(181, 28);
-            this.dgvStudentManagement.TabIndex = 11;
-            this.dgvStudentManagement.Text = "All grades ";
+            this.btnPagenumber.BackColor = System.Drawing.Color.LightSalmon;
+            this.btnPagenumber.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPagenumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPagenumber.Location = new System.Drawing.Point(1000, 392);
+            this.btnPagenumber.Name = "btnPagenumber";
+            this.btnPagenumber.Size = new System.Drawing.Size(53, 39);
+            this.btnPagenumber.TabIndex = 13;
+            this.btnPagenumber.Text = "1";
+            this.btnPagenumber.UseVisualStyleBackColor = false;
+            // 
+            // btnNext
+            // 
+            this.btnNext.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnNext.Location = new System.Drawing.Point(1059, 394);
+            this.btnNext.Name = "btnNext";
+            this.btnNext.Size = new System.Drawing.Size(37, 37);
+            this.btnNext.TabIndex = 14;
+            this.btnNext.Text = ">";
+            this.btnNext.UseVisualStyleBackColor = true;
+            this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
             // 
             // cmbFilterBalance
             // 
             this.cmbFilterBalance.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbFilterBalance.FormattingEnabled = true;
-            this.cmbFilterBalance.Location = new System.Drawing.Point(700, 17);
+            this.cmbFilterBalance.Location = new System.Drawing.Point(332, 16);
             this.cmbFilterBalance.Name = "cmbFilterBalance";
             this.cmbFilterBalance.Size = new System.Drawing.Size(181, 28);
             this.cmbFilterBalance.TabIndex = 10;
@@ -606,6 +594,5 @@
         private System.Windows.Forms.Button btnPagenumber;
         private System.Windows.Forms.Button btnPrev;
         private System.Windows.Forms.PictureBox btnSearchStudent;
-        private System.Windows.Forms.ComboBox dgvStudentManagement;
     }
 }

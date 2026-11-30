@@ -29,36 +29,40 @@
         private void InitializeComponent()
         {
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.panel3 = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
+            this.cmbFilterMethod = new System.Windows.Forms.ComboBox();
+            this.picSearchIcon = new System.Windows.Forms.PictureBox();
             this.panel5 = new System.Windows.Forms.Panel();
-            this.lblBalanceNow = new System.Windows.Forms.Label();
-            this.lblAmount = new System.Windows.Forms.Label();
-            this.lblReceiptNo = new System.Windows.Forms.Label();
-            this.lblMethod = new System.Windows.Forms.Label();
-            this.lblStudentName = new System.Windows.Forms.Label();
+            this.label50 = new System.Windows.Forms.Label();
+            this.lblGradeSectionVal = new System.Windows.Forms.Label();
+            this.txtReceiptNo = new System.Windows.Forms.TextBox();
+            this.label8 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label18 = new System.Windows.Forms.Label();
+            this.label17 = new System.Windows.Forms.Label();
+            this.lblAmountVal = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
+            this.lblBalanceNowVal = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
+            this.lblMethodVal = new System.Windows.Forms.Label();
+            this.lblStudentVal = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
             this.btnReject = new System.Windows.Forms.Button();
-            this.btnVerifyAndIssue = new System.Windows.Forms.Button();
-            this.label11 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
+            this.btnVerify = new System.Windows.Forms.Button();
             this.label6 = new System.Windows.Forms.Label();
-            this.pictureBox12 = new System.Windows.Forms.PictureBox();
+            this.txtSearchStudent = new System.Windows.Forms.TextBox();
             this.btnNext = new System.Windows.Forms.Button();
             this.btnPageNumber = new System.Windows.Forms.Button();
             this.btnPrev = new System.Windows.Forms.Button();
             this.dgvToVerify = new System.Windows.Forms.DataGridView();
             this.StudentNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ColumnName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ColumnGrade = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.txtSearch = new System.Windows.Forms.TextBox();
+            this.Method = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Referenceno = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Amount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Submitted = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel2 = new System.Windows.Forms.Panel();
             this.pictureBox11 = new System.Windows.Forms.PictureBox();
             this.label5 = new System.Windows.Forms.Label();
@@ -75,7 +79,7 @@
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.btnLogout = new System.Windows.Forms.Button();
-            this.btnTransactions = new System.Windows.Forms.Button();
+            this.btnReport = new System.Windows.Forms.Button();
             this.btnReceipts = new System.Windows.Forms.Button();
             this.btnToVerify = new System.Windows.Forms.Button();
             this.btnRecordPayment = new System.Windows.Forms.Button();
@@ -83,10 +87,9 @@
             this.btnDashboard = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
-            this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picSearchIcon)).BeginInit();
             this.panel5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvToVerify)).BeginInit();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).BeginInit();
@@ -111,111 +114,209 @@
             this.pictureBox2.TabIndex = 4;
             this.pictureBox2.TabStop = false;
             // 
-            // panel3
-            // 
-            this.panel3.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            this.panel3.Controls.Add(this.panel4);
-            this.panel3.Location = new System.Drawing.Point(243, 130);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(1267, 582);
-            this.panel3.TabIndex = 11;
-            this.panel3.Paint += new System.Windows.Forms.PaintEventHandler(this.panel3_Paint);
-            // 
             // panel4
             // 
             this.panel4.BackColor = System.Drawing.SystemColors.HotTrack;
+            this.panel4.Controls.Add(this.cmbFilterMethod);
+            this.panel4.Controls.Add(this.picSearchIcon);
             this.panel4.Controls.Add(this.panel5);
-            this.panel4.Controls.Add(this.pictureBox12);
+            this.panel4.Controls.Add(this.txtSearchStudent);
             this.panel4.Controls.Add(this.btnNext);
             this.panel4.Controls.Add(this.btnPageNumber);
             this.panel4.Controls.Add(this.btnPrev);
             this.panel4.Controls.Add(this.dgvToVerify);
-            this.panel4.Controls.Add(this.txtSearch);
-            this.panel4.Location = new System.Drawing.Point(29, 32);
+            this.panel4.Location = new System.Drawing.Point(266, 138);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(1225, 529);
+            this.panel4.Size = new System.Drawing.Size(1225, 666);
             this.panel4.TabIndex = 9;
             this.panel4.Paint += new System.Windows.Forms.PaintEventHandler(this.panel4_Paint);
             // 
+            // cmbFilterMethod
+            // 
+            this.cmbFilterMethod.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbFilterMethod.FormattingEnabled = true;
+            this.cmbFilterMethod.Location = new System.Drawing.Point(363, 23);
+            this.cmbFilterMethod.Name = "cmbFilterMethod";
+            this.cmbFilterMethod.Size = new System.Drawing.Size(181, 28);
+            this.cmbFilterMethod.TabIndex = 61;
+            this.cmbFilterMethod.Text = "All methods";
+            // 
+            // picSearchIcon
+            // 
+            this.picSearchIcon.BackColor = System.Drawing.SystemColors.Window;
+            this.picSearchIcon.Image = global::Enrollment_System.Properties.Resources.download__8_;
+            this.picSearchIcon.Location = new System.Drawing.Point(285, 21);
+            this.picSearchIcon.Name = "picSearchIcon";
+            this.picSearchIcon.Size = new System.Drawing.Size(29, 23);
+            this.picSearchIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.picSearchIcon.TabIndex = 60;
+            this.picSearchIcon.TabStop = false;
+            // 
             // panel5
             // 
-            this.panel5.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.panel5.Controls.Add(this.lblBalanceNow);
-            this.panel5.Controls.Add(this.lblAmount);
-            this.panel5.Controls.Add(this.lblReceiptNo);
-            this.panel5.Controls.Add(this.lblMethod);
-            this.panel5.Controls.Add(this.lblStudentName);
+            this.panel5.BackColor = System.Drawing.SystemColors.Control;
+            this.panel5.Controls.Add(this.label50);
+            this.panel5.Controls.Add(this.lblGradeSectionVal);
+            this.panel5.Controls.Add(this.txtReceiptNo);
+            this.panel5.Controls.Add(this.label8);
+            this.panel5.Controls.Add(this.label7);
+            this.panel5.Controls.Add(this.label18);
+            this.panel5.Controls.Add(this.label17);
+            this.panel5.Controls.Add(this.lblAmountVal);
+            this.panel5.Controls.Add(this.label10);
+            this.panel5.Controls.Add(this.lblBalanceNowVal);
+            this.panel5.Controls.Add(this.label11);
+            this.panel5.Controls.Add(this.lblMethodVal);
+            this.panel5.Controls.Add(this.lblStudentVal);
             this.panel5.Controls.Add(this.label16);
             this.panel5.Controls.Add(this.label15);
             this.panel5.Controls.Add(this.label14);
             this.panel5.Controls.Add(this.label13);
-            this.panel5.Controls.Add(this.label12);
             this.panel5.Controls.Add(this.btnReject);
-            this.panel5.Controls.Add(this.btnVerifyAndIssue);
-            this.panel5.Controls.Add(this.label11);
-            this.panel5.Controls.Add(this.label10);
-            this.panel5.Controls.Add(this.label9);
-            this.panel5.Controls.Add(this.label8);
-            this.panel5.Controls.Add(this.label7);
+            this.panel5.Controls.Add(this.btnVerify);
             this.panel5.Controls.Add(this.label6);
             this.panel5.Location = new System.Drawing.Point(786, 31);
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(421, 462);
             this.panel5.TabIndex = 10;
             // 
-            // lblBalanceNow
+            // label50
             // 
-            this.lblBalanceNow.AutoSize = true;
-            this.lblBalanceNow.Location = new System.Drawing.Point(288, 239);
-            this.lblBalanceNow.Name = "lblBalanceNow";
-            this.lblBalanceNow.Size = new System.Drawing.Size(21, 16);
-            this.lblBalanceNow.TabIndex = 36;
-            this.lblBalanceNow.Text = "00";
-            this.lblBalanceNow.Click += new System.EventHandler(this.label21_Click);
+            this.label50.AutoSize = true;
+            this.label50.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label50.Location = new System.Drawing.Point(53, 291);
+            this.label50.Name = "label50";
+            this.label50.Size = new System.Drawing.Size(130, 16);
+            this.label50.TabIndex = 93;
+            this.label50.Text = "Receipt no. (auto)";
             // 
-            // lblAmount
+            // lblGradeSectionVal
             // 
-            this.lblAmount.AutoSize = true;
-            this.lblAmount.Location = new System.Drawing.Point(288, 198);
-            this.lblAmount.Name = "lblAmount";
-            this.lblAmount.Size = new System.Drawing.Size(21, 16);
-            this.lblAmount.TabIndex = 35;
-            this.lblAmount.Text = "00";
+            this.lblGradeSectionVal.AutoSize = true;
+            this.lblGradeSectionVal.Location = new System.Drawing.Point(214, 131);
+            this.lblGradeSectionVal.Name = "lblGradeSectionVal";
+            this.lblGradeSectionVal.Size = new System.Drawing.Size(94, 16);
+            this.lblGradeSectionVal.TabIndex = 39;
+            this.lblGradeSectionVal.Text = "Grade/Section";
             // 
-            // lblReceiptNo
+            // txtReceiptNo
             // 
-            this.lblReceiptNo.AutoSize = true;
-            this.lblReceiptNo.Location = new System.Drawing.Point(287, 158);
-            this.lblReceiptNo.Name = "lblReceiptNo";
-            this.lblReceiptNo.Size = new System.Drawing.Size(21, 16);
-            this.lblReceiptNo.TabIndex = 34;
-            this.lblReceiptNo.Text = "00";
+            this.txtReceiptNo.Location = new System.Drawing.Point(56, 310);
+            this.txtReceiptNo.Multiline = true;
+            this.txtReceiptNo.Name = "txtReceiptNo";
+            this.txtReceiptNo.Size = new System.Drawing.Size(242, 33);
+            this.txtReceiptNo.TabIndex = 94;
             // 
-            // lblMethod
+            // label8
             // 
-            this.lblMethod.AutoSize = true;
-            this.lblMethod.Location = new System.Drawing.Point(288, 112);
-            this.lblMethod.Name = "lblMethod";
-            this.lblMethod.Size = new System.Drawing.Size(52, 16);
-            this.lblMethod.TabIndex = 33;
-            this.lblMethod.Text = "Method";
+            this.label8.AutoSize = true;
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.label8.Location = new System.Drawing.Point(53, 179);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(64, 18);
+            this.label8.TabIndex = 13;
+            this.label8.Text = "Method";
             // 
-            // lblStudentName
+            // label7
             // 
-            this.lblStudentName.AutoSize = true;
-            this.lblStudentName.Location = new System.Drawing.Point(288, 72);
-            this.lblStudentName.Name = "lblStudentName";
-            this.lblStudentName.Size = new System.Drawing.Size(44, 16);
-            this.lblStudentName.TabIndex = 10;
-            this.lblStudentName.Text = "Name";
-            this.lblStudentName.Click += new System.EventHandler(this.label17_Click);
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.label7.Location = new System.Drawing.Point(53, 86);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(70, 18);
+            this.label7.TabIndex = 12;
+            this.label7.Text = "Student ";
+            // 
+            // label18
+            // 
+            this.label18.AutoSize = true;
+            this.label18.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label18.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.label18.Location = new System.Drawing.Point(53, 131);
+            this.label18.Name = "label18";
+            this.label18.Size = new System.Drawing.Size(116, 18);
+            this.label18.TabIndex = 38;
+            this.label18.Text = "Grade/Section";
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label17.ForeColor = System.Drawing.SystemColors.ButtonShadow;
+            this.label17.Location = new System.Drawing.Point(53, 133);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(296, 18);
+            this.label17.TabIndex = 37;
+            this.label17.Text = "____________________________________";
+            // 
+            // lblAmountVal
+            // 
+            this.lblAmountVal.AutoSize = true;
+            this.lblAmountVal.Location = new System.Drawing.Point(214, 216);
+            this.lblAmountVal.Name = "lblAmountVal";
+            this.lblAmountVal.Size = new System.Drawing.Size(21, 16);
+            this.lblAmountVal.TabIndex = 35;
+            this.lblAmountVal.Text = "00";
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label10.ForeColor = System.Drawing.Color.Red;
+            this.label10.Location = new System.Drawing.Point(52, 215);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(78, 20);
+            this.label10.TabIndex = 15;
+            this.label10.Text = "Amount ";
+            // 
+            // lblBalanceNowVal
+            // 
+            this.lblBalanceNowVal.AutoSize = true;
+            this.lblBalanceNowVal.Location = new System.Drawing.Point(214, 251);
+            this.lblBalanceNowVal.Name = "lblBalanceNowVal";
+            this.lblBalanceNowVal.Size = new System.Drawing.Size(21, 16);
+            this.lblBalanceNowVal.TabIndex = 36;
+            this.lblBalanceNowVal.Text = "00";
+            this.lblBalanceNowVal.Click += new System.EventHandler(this.label21_Click);
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label11.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.label11.Location = new System.Drawing.Point(53, 249);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(104, 18);
+            this.label11.TabIndex = 16;
+            this.label11.Text = "Balance now";
+            // 
+            // lblMethodVal
+            // 
+            this.lblMethodVal.AutoSize = true;
+            this.lblMethodVal.Location = new System.Drawing.Point(214, 175);
+            this.lblMethodVal.Name = "lblMethodVal";
+            this.lblMethodVal.Size = new System.Drawing.Size(52, 16);
+            this.lblMethodVal.TabIndex = 33;
+            this.lblMethodVal.Text = "Method";
+            // 
+            // lblStudentVal
+            // 
+            this.lblStudentVal.AutoSize = true;
+            this.lblStudentVal.Location = new System.Drawing.Point(214, 88);
+            this.lblStudentVal.Name = "lblStudentVal";
+            this.lblStudentVal.Size = new System.Drawing.Size(44, 16);
+            this.lblStudentVal.TabIndex = 10;
+            this.lblStudentVal.Text = "Name";
+            this.lblStudentVal.Click += new System.EventHandler(this.label17_Click);
             // 
             // label16
             // 
             this.label16.AutoSize = true;
             this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label16.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.label16.Location = new System.Drawing.Point(56, 259);
+            this.label16.Location = new System.Drawing.Point(53, 251);
             this.label16.Name = "label16";
             this.label16.Size = new System.Drawing.Size(296, 18);
             this.label16.TabIndex = 32;
@@ -237,7 +338,7 @@
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label14.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.label14.Location = new System.Drawing.Point(53, 126);
+            this.label14.Location = new System.Drawing.Point(53, 181);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(296, 18);
             this.label14.TabIndex = 30;
@@ -248,22 +349,11 @@
             this.label13.AutoSize = true;
             this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label13.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.label13.Location = new System.Drawing.Point(53, 206);
+            this.label13.Location = new System.Drawing.Point(53, 218);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(296, 18);
             this.label13.TabIndex = 29;
             this.label13.Text = "____________________________________";
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.ForeColor = System.Drawing.SystemColors.ButtonShadow;
-            this.label12.Location = new System.Drawing.Point(53, 166);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(296, 18);
-            this.label12.TabIndex = 28;
-            this.label12.Text = "____________________________________";
             // 
             // btnReject
             // 
@@ -271,82 +361,27 @@
             this.btnReject.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReject.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnReject.ForeColor = System.Drawing.Color.Red;
-            this.btnReject.Location = new System.Drawing.Point(249, 293);
+            this.btnReject.Location = new System.Drawing.Point(217, 358);
             this.btnReject.Name = "btnReject";
-            this.btnReject.Size = new System.Drawing.Size(90, 38);
+            this.btnReject.Size = new System.Drawing.Size(123, 38);
             this.btnReject.TabIndex = 27;
             this.btnReject.Text = "Reject";
             this.btnReject.UseVisualStyleBackColor = false;
             this.btnReject.Click += new System.EventHandler(this.btnReject_Click);
             // 
-            // btnVerifyAndIssue
+            // btnVerify
             // 
-            this.btnVerifyAndIssue.BackColor = System.Drawing.SystemColors.Control;
-            this.btnVerifyAndIssue.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btnVerifyAndIssue.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnVerifyAndIssue.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.btnVerifyAndIssue.Location = new System.Drawing.Point(56, 293);
-            this.btnVerifyAndIssue.Name = "btnVerifyAndIssue";
-            this.btnVerifyAndIssue.Size = new System.Drawing.Size(187, 38);
-            this.btnVerifyAndIssue.TabIndex = 26;
-            this.btnVerifyAndIssue.Text = "Verify and Issue Receipt";
-            this.btnVerifyAndIssue.UseVisualStyleBackColor = false;
-            this.btnVerifyAndIssue.Click += new System.EventHandler(this.btnVerifyAndIssue_Click);
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label11.Location = new System.Drawing.Point(53, 237);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(104, 18);
-            this.label11.TabIndex = 16;
-            this.label11.Text = "Balance now";
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.ForeColor = System.Drawing.Color.Red;
-            this.label10.Location = new System.Drawing.Point(52, 189);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(78, 20);
-            this.label10.TabIndex = 15;
-            this.label10.Text = "Amount ";
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label9.Location = new System.Drawing.Point(53, 148);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(94, 18);
-            this.label9.TabIndex = 14;
-            this.label9.Text = "Receipt no.";
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label8.Location = new System.Drawing.Point(53, 110);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(64, 18);
-            this.label8.TabIndex = 13;
-            this.label8.Text = "Method";
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label7.Location = new System.Drawing.Point(53, 70);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(70, 18);
-            this.label7.TabIndex = 12;
-            this.label7.Text = "Student ";
+            this.btnVerify.BackColor = System.Drawing.SystemColors.Control;
+            this.btnVerify.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnVerify.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnVerify.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.btnVerify.Location = new System.Drawing.Point(56, 358);
+            this.btnVerify.Name = "btnVerify";
+            this.btnVerify.Size = new System.Drawing.Size(139, 38);
+            this.btnVerify.TabIndex = 26;
+            this.btnVerify.Text = "Verify ";
+            this.btnVerify.UseVisualStyleBackColor = false;
+            this.btnVerify.Click += new System.EventHandler(this.btnVerifyAndIssue_Click);
             // 
             // label6
             // 
@@ -359,33 +394,33 @@
             this.label6.TabIndex = 11;
             this.label6.Text = "Payment details";
             // 
-            // pictureBox12
+            // txtSearchStudent
             // 
-            this.pictureBox12.BackColor = System.Drawing.SystemColors.Window;
-            this.pictureBox12.Image = global::Enrollment_System.Properties.Resources.download__8_;
-            this.pictureBox12.Location = new System.Drawing.Point(251, 31);
-            this.pictureBox12.Name = "pictureBox12";
-            this.pictureBox12.Size = new System.Drawing.Size(29, 25);
-            this.pictureBox12.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox12.TabIndex = 26;
-            this.pictureBox12.TabStop = false;
+            this.txtSearchStudent.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.txtSearchStudent.Location = new System.Drawing.Point(16, 15);
+            this.txtSearchStudent.Multiline = true;
+            this.txtSearchStudent.Name = "txtSearchStudent";
+            this.txtSearchStudent.Size = new System.Drawing.Size(302, 36);
+            this.txtSearchStudent.TabIndex = 59;
+            this.txtSearchStudent.Text = "Search name, Student ID., LRN";
             // 
             // btnNext
             // 
+            this.btnNext.BackColor = System.Drawing.SystemColors.Control;
             this.btnNext.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnNext.Location = new System.Drawing.Point(180, 472);
+            this.btnNext.Location = new System.Drawing.Point(717, 499);
             this.btnNext.Name = "btnNext";
             this.btnNext.Size = new System.Drawing.Size(47, 34);
             this.btnNext.TabIndex = 14;
             this.btnNext.Text = ">";
-            this.btnNext.UseVisualStyleBackColor = true;
+            this.btnNext.UseVisualStyleBackColor = false;
             // 
             // btnPageNumber
             // 
             this.btnPageNumber.BackColor = System.Drawing.Color.LightSalmon;
             this.btnPageNumber.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPageNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPageNumber.Location = new System.Drawing.Point(121, 472);
+            this.btnPageNumber.Location = new System.Drawing.Point(658, 499);
             this.btnPageNumber.Name = "btnPageNumber";
             this.btnPageNumber.Size = new System.Drawing.Size(53, 34);
             this.btnPageNumber.TabIndex = 13;
@@ -394,13 +429,14 @@
             // 
             // btnPrev
             // 
+            this.btnPrev.BackColor = System.Drawing.SystemColors.Control;
             this.btnPrev.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPrev.Location = new System.Drawing.Point(54, 472);
+            this.btnPrev.Location = new System.Drawing.Point(591, 499);
             this.btnPrev.Name = "btnPrev";
             this.btnPrev.Size = new System.Drawing.Size(61, 34);
             this.btnPrev.TabIndex = 12;
             this.btnPrev.Text = "<";
-            this.btnPrev.UseVisualStyleBackColor = true;
+            this.btnPrev.UseVisualStyleBackColor = false;
             // 
             // dgvToVerify
             // 
@@ -408,13 +444,15 @@
             this.dgvToVerify.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvToVerify.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.StudentNo,
-            this.ColumnName,
-            this.ColumnGrade});
+            this.Method,
+            this.Referenceno,
+            this.Amount,
+            this.Submitted});
             this.dgvToVerify.Location = new System.Drawing.Point(16, 66);
             this.dgvToVerify.Name = "dgvToVerify";
             this.dgvToVerify.RowHeadersWidth = 51;
             this.dgvToVerify.RowTemplate.Height = 24;
-            this.dgvToVerify.Size = new System.Drawing.Size(748, 381);
+            this.dgvToVerify.Size = new System.Drawing.Size(748, 427);
             this.dgvToVerify.TabIndex = 9;
             this.dgvToVerify.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvToVerify_CellContentClick);
             // 
@@ -424,28 +462,29 @@
             this.StudentNo.MinimumWidth = 6;
             this.StudentNo.Name = "StudentNo";
             // 
-            // ColumnName
+            // Method
             // 
-            this.ColumnName.HeaderText = "Payment";
-            this.ColumnName.MinimumWidth = 6;
-            this.ColumnName.Name = "ColumnName";
+            this.Method.HeaderText = "Method";
+            this.Method.MinimumWidth = 6;
+            this.Method.Name = "Method";
             // 
-            // ColumnGrade
+            // Referenceno
             // 
-            this.ColumnGrade.HeaderText = "Amount";
-            this.ColumnGrade.MinimumWidth = 6;
-            this.ColumnGrade.Name = "ColumnGrade";
+            this.Referenceno.HeaderText = "Reference no.";
+            this.Referenceno.MinimumWidth = 6;
+            this.Referenceno.Name = "Referenceno";
             // 
-            // txtSearch
+            // Amount
             // 
-            this.txtSearch.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.txtSearch.Location = new System.Drawing.Point(16, 25);
-            this.txtSearch.Multiline = true;
-            this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(273, 35);
-            this.txtSearch.TabIndex = 9;
-            this.txtSearch.Text = "Search by student ID or name";
-            this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
+            this.Amount.HeaderText = "Amount";
+            this.Amount.MinimumWidth = 6;
+            this.Amount.Name = "Amount";
+            // 
+            // Submitted
+            // 
+            this.Submitted.HeaderText = "Submitted";
+            this.Submitted.MinimumWidth = 6;
+            this.Submitted.Name = "Submitted";
             // 
             // panel2
             // 
@@ -529,7 +568,7 @@
             // 
             this.pictureBox10.BackColor = System.Drawing.SystemColors.Control;
             this.pictureBox10.Image = global::Enrollment_System.Properties.Resources.download__20_;
-            this.pictureBox10.Location = new System.Drawing.Point(12, 456);
+            this.pictureBox10.Location = new System.Drawing.Point(12, 481);
             this.pictureBox10.Name = "pictureBox10";
             this.pictureBox10.Size = new System.Drawing.Size(34, 33);
             this.pictureBox10.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -547,7 +586,7 @@
             this.panel1.Controls.Add(this.pictureBox4);
             this.panel1.Controls.Add(this.pictureBox3);
             this.panel1.Controls.Add(this.btnLogout);
-            this.panel1.Controls.Add(this.btnTransactions);
+            this.panel1.Controls.Add(this.btnReport);
             this.panel1.Controls.Add(this.btnReceipts);
             this.panel1.Controls.Add(this.btnToVerify);
             this.panel1.Controls.Add(this.btnRecordPayment);
@@ -557,14 +596,14 @@
             this.panel1.Controls.Add(this.label1);
             this.panel1.Location = new System.Drawing.Point(0, -2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(238, 745);
+            this.panel1.Size = new System.Drawing.Size(238, 833);
             this.panel1.TabIndex = 9;
             // 
             // pictureBox9
             // 
             this.pictureBox9.BackColor = System.Drawing.SystemColors.Control;
             this.pictureBox9.Image = global::Enrollment_System.Properties.Resources.download__19_;
-            this.pictureBox9.Location = new System.Drawing.Point(12, 396);
+            this.pictureBox9.Location = new System.Drawing.Point(12, 421);
             this.pictureBox9.Name = "pictureBox9";
             this.pictureBox9.Size = new System.Drawing.Size(34, 33);
             this.pictureBox9.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -575,7 +614,7 @@
             // 
             this.pictureBox8.BackColor = System.Drawing.SystemColors.Control;
             this.pictureBox8.Image = global::Enrollment_System.Properties.Resources.download__17_;
-            this.pictureBox8.Location = new System.Drawing.Point(12, 341);
+            this.pictureBox8.Location = new System.Drawing.Point(12, 366);
             this.pictureBox8.Name = "pictureBox8";
             this.pictureBox8.Size = new System.Drawing.Size(34, 33);
             this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -586,7 +625,7 @@
             // 
             this.pictureBox7.BackColor = System.Drawing.SystemColors.Control;
             this.pictureBox7.Image = global::Enrollment_System.Properties.Resources.download__13_;
-            this.pictureBox7.Location = new System.Drawing.Point(12, 231);
+            this.pictureBox7.Location = new System.Drawing.Point(12, 256);
             this.pictureBox7.Name = "pictureBox7";
             this.pictureBox7.Size = new System.Drawing.Size(34, 33);
             this.pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -597,7 +636,7 @@
             // 
             this.pictureBox6.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.pictureBox6.Image = global::Enrollment_System.Properties.Resources.download__16_;
-            this.pictureBox6.Location = new System.Drawing.Point(12, 285);
+            this.pictureBox6.Location = new System.Drawing.Point(12, 310);
             this.pictureBox6.Name = "pictureBox6";
             this.pictureBox6.Size = new System.Drawing.Size(34, 33);
             this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -608,7 +647,7 @@
             // 
             this.pictureBox4.BackColor = System.Drawing.SystemColors.Control;
             this.pictureBox4.Image = global::Enrollment_System.Properties.Resources.download__10_;
-            this.pictureBox4.Location = new System.Drawing.Point(12, 178);
+            this.pictureBox4.Location = new System.Drawing.Point(12, 203);
             this.pictureBox4.Name = "pictureBox4";
             this.pictureBox4.Size = new System.Drawing.Size(34, 33);
             this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -619,7 +658,7 @@
             // 
             this.pictureBox3.BackColor = System.Drawing.SystemColors.Control;
             this.pictureBox3.Image = global::Enrollment_System.Properties.Resources.download__9_;
-            this.pictureBox3.Location = new System.Drawing.Point(12, 121);
+            this.pictureBox3.Location = new System.Drawing.Point(12, 146);
             this.pictureBox3.Name = "pictureBox3";
             this.pictureBox3.Size = new System.Drawing.Size(34, 33);
             this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -631,45 +670,47 @@
             this.btnLogout.BackColor = System.Drawing.SystemColors.Control;
             this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnLogout.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLogout.Location = new System.Drawing.Point(0, 448);
+            this.btnLogout.Location = new System.Drawing.Point(0, 473);
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Size = new System.Drawing.Size(237, 48);
             this.btnLogout.TabIndex = 17;
             this.btnLogout.Text = "Log out";
             this.btnLogout.UseVisualStyleBackColor = false;
             // 
-            // btnTransactions
+            // btnReport
             // 
-            this.btnTransactions.BackColor = System.Drawing.SystemColors.Control;
-            this.btnTransactions.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btnTransactions.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTransactions.Location = new System.Drawing.Point(0, 389);
-            this.btnTransactions.Name = "btnTransactions";
-            this.btnTransactions.Size = new System.Drawing.Size(237, 48);
-            this.btnTransactions.TabIndex = 15;
-            this.btnTransactions.Text = "Transactions ";
-            this.btnTransactions.UseVisualStyleBackColor = false;
+            this.btnReport.BackColor = System.Drawing.SystemColors.Control;
+            this.btnReport.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnReport.Location = new System.Drawing.Point(0, 414);
+            this.btnReport.Name = "btnReport";
+            this.btnReport.Size = new System.Drawing.Size(237, 48);
+            this.btnReport.TabIndex = 15;
+            this.btnReport.Text = "Reports";
+            this.btnReport.UseVisualStyleBackColor = false;
+            this.btnReport.Click += new System.EventHandler(this.btnReport_Click);
             // 
             // btnReceipts
             // 
             this.btnReceipts.BackColor = System.Drawing.SystemColors.Control;
             this.btnReceipts.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnReceipts.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnReceipts.Location = new System.Drawing.Point(0, 333);
+            this.btnReceipts.Location = new System.Drawing.Point(0, 358);
             this.btnReceipts.Name = "btnReceipts";
             this.btnReceipts.Size = new System.Drawing.Size(237, 48);
             this.btnReceipts.TabIndex = 14;
             this.btnReceipts.Text = "Receipts ";
             this.btnReceipts.UseVisualStyleBackColor = false;
+            this.btnReceipts.Click += new System.EventHandler(this.btnReceipts_Click);
             // 
             // btnToVerify
             // 
             this.btnToVerify.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.btnToVerify.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnToVerify.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnToVerify.Location = new System.Drawing.Point(0, 278);
+            this.btnToVerify.Location = new System.Drawing.Point(0, 303);
             this.btnToVerify.Name = "btnToVerify";
-            this.btnToVerify.Size = new System.Drawing.Size(248, 48);
+            this.btnToVerify.Size = new System.Drawing.Size(238, 48);
             this.btnToVerify.TabIndex = 13;
             this.btnToVerify.Text = "To verify";
             this.btnToVerify.UseVisualStyleBackColor = false;
@@ -680,24 +721,26 @@
             this.btnRecordPayment.BackColor = System.Drawing.SystemColors.Control;
             this.btnRecordPayment.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnRecordPayment.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRecordPayment.Location = new System.Drawing.Point(0, 223);
+            this.btnRecordPayment.Location = new System.Drawing.Point(0, 248);
             this.btnRecordPayment.Name = "btnRecordPayment";
             this.btnRecordPayment.Size = new System.Drawing.Size(237, 48);
             this.btnRecordPayment.TabIndex = 12;
             this.btnRecordPayment.Text = "Record payment";
             this.btnRecordPayment.UseVisualStyleBackColor = false;
+            this.btnRecordPayment.Click += new System.EventHandler(this.btnRecordPayment_Click);
             // 
             // btnStudent
             // 
             this.btnStudent.BackColor = System.Drawing.SystemColors.Control;
             this.btnStudent.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnStudent.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnStudent.Location = new System.Drawing.Point(0, 169);
+            this.btnStudent.Location = new System.Drawing.Point(0, 194);
             this.btnStudent.Name = "btnStudent";
             this.btnStudent.Size = new System.Drawing.Size(237, 48);
             this.btnStudent.TabIndex = 11;
             this.btnStudent.Text = "Student";
             this.btnStudent.UseVisualStyleBackColor = false;
+            this.btnStudent.Click += new System.EventHandler(this.btnStudent_Click);
             // 
             // btnDashboard
             // 
@@ -705,12 +748,13 @@
             this.btnDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnDashboard.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDashboard.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.btnDashboard.Location = new System.Drawing.Point(0, 115);
+            this.btnDashboard.Location = new System.Drawing.Point(0, 140);
             this.btnDashboard.Name = "btnDashboard";
             this.btnDashboard.Size = new System.Drawing.Size(237, 48);
             this.btnDashboard.TabIndex = 10;
             this.btnDashboard.Text = "Dashboard";
             this.btnDashboard.UseVisualStyleBackColor = false;
+            this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
             // 
             // label1
             // 
@@ -727,20 +771,19 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1522, 741);
-            this.Controls.Add(this.panel3);
+            this.ClientSize = new System.Drawing.Size(1538, 820);
+            this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Name = "CashierToVerify";
             this.Text = "CashierToVerify";
             this.Load += new System.EventHandler(this.CashierToVerify_Load_1);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
-            this.panel3.ResumeLayout(false);
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picSearchIcon)).EndInit();
             this.panel5.ResumeLayout(false);
             this.panel5.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvToVerify)).EndInit();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
@@ -762,14 +805,11 @@
         #endregion
 
         private System.Windows.Forms.PictureBox pictureBox2;
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.PictureBox pictureBox12;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Button btnNext;
         private System.Windows.Forms.Button btnPageNumber;
         private System.Windows.Forms.Button btnPrev;
         private System.Windows.Forms.DataGridView dgvToVerify;
-        private System.Windows.Forms.TextBox txtSearch;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.PictureBox pictureBox11;
         private System.Windows.Forms.Label label5;
@@ -779,41 +819,48 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.PictureBox pictureBox10;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.PictureBox pictureBox9;
         private System.Windows.Forms.PictureBox pictureBox8;
         private System.Windows.Forms.PictureBox pictureBox7;
         private System.Windows.Forms.PictureBox pictureBox6;
         private System.Windows.Forms.PictureBox pictureBox4;
         private System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.Button btnLogout;
-        private System.Windows.Forms.Button btnTransactions;
         private System.Windows.Forms.Button btnReceipts;
         private System.Windows.Forms.Button btnToVerify;
         private System.Windows.Forms.Button btnRecordPayment;
         private System.Windows.Forms.Button btnStudent;
         private System.Windows.Forms.Button btnDashboard;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn StudentNo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ColumnName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ColumnGrade;
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Button btnReject;
-        private System.Windows.Forms.Button btnVerifyAndIssue;
-        private System.Windows.Forms.Label lblBalanceNow;
-        private System.Windows.Forms.Label lblAmount;
-        private System.Windows.Forms.Label lblReceiptNo;
-        private System.Windows.Forms.Label lblMethod;
-        private System.Windows.Forms.Label lblStudentName;
+        private System.Windows.Forms.Button btnVerify;
+        private System.Windows.Forms.Label lblBalanceNowVal;
+        private System.Windows.Forms.Label lblAmountVal;
+        private System.Windows.Forms.Label lblMethodVal;
+        private System.Windows.Forms.Label lblStudentVal;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.PictureBox picSearchIcon;
+        private System.Windows.Forms.TextBox txtSearchStudent;
+        private System.Windows.Forms.ComboBox cmbFilterMethod;
+        private System.Windows.Forms.DataGridViewTextBoxColumn StudentNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Method;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Referenceno;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Amount;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Submitted;
+        private System.Windows.Forms.Label label18;
+        private System.Windows.Forms.Label label17;
+        private System.Windows.Forms.Label lblGradeSectionVal;
+        private System.Windows.Forms.PictureBox pictureBox9;
+        private System.Windows.Forms.Button btnReport;
+        private System.Windows.Forms.Label label50;
+        private System.Windows.Forms.TextBox txtReceiptNo;
     }
 }

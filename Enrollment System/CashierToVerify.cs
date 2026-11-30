@@ -1,114 +1,144 @@
 ﻿using System;
 using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace Enrollment_System
 {
     public partial class CashierToVerify : Form
     {
-        private string loggedInUser;
-        private int currentPage = 1;
-        private const int PageSize = 8;
-        private bool loading = false;
+        private GridPager pager;
+        private int selectedPaymentId;
+        private const string SearchPlaceholder = "Search name, Student ID., LRN";
 
-        
-        private Button btnPrevPage, btnNextPage, btnPageNo;
+
+        public CashierToVerify() : this(null) { }
 
         public CashierToVerify(string username)
         {
             InitializeComponent();
-            loggedInUser = username;
+            Session.Remember(username);
+            Nav.Setup(this);
 
-            btnPrevPage = FindButton("btnPrev", "btnPrevious");
-            btnNextPage = FindButton("btnNext");
-            btnPageNo = FindButton("btnPageNumber", "btnPagenumber", "btnPage");
+            pager = new GridPager(this, dgvToVerify, 10);
+            Ui.Combo(cmbFilterMethod, "All methods", "Cash", "GCash", "Bank Transfer");
+            txtReceiptNo.ReadOnly = true;
 
-            SetupGrid();
+            txtSearchStudent.Text = SearchPlaceholder;
+            txtSearchStudent.ForeColor = Color.Gray;
 
-            // may -= para hindi magdoble kung na-wire na sa designer
-            txtSearch.TextChanged -= txtSearch_TextChanged;
-            txtSearch.TextChanged += txtSearch_TextChanged;
-            btnVerifyAndIssue.Click -= btnVerifyAndIssue_Click;
-            btnVerifyAndIssue.Click += btnVerifyAndIssue_Click;
-            btnReject.Click -= btnReject_Click;
-            btnReject.Click += btnReject_Click;
-
-            if (btnPrevPage != null) btnPrevPage.Click += (s, e) => { if (currentPage > 1) { currentPage--; LoadData(); } };
-            if (btnNextPage != null) btnNextPage.Click += (s, e) => { currentPage++; LoadData(); };
-
-            // sidebar
-            CashierNav.WireCore(this, loggedInUser);       // Dashboard, Student, Record payment
-            CashierNav.Wire(this, loggedInUser);           // To verify, Receipts, Transactions, Daily collection, Log out
-
-            Load -= CashierToVerify_Load;
-            Load += CashierToVerify_Load;
+            // ikonekta ang events
+            this.Load -= CashierToVerify_Load; this.Load += CashierToVerify_Load;
+            cmbFilterMethod.SelectedIndexChanged -= cmbFilterMethod_SelectedIndexChanged; cmbFilterMethod.SelectedIndexChanged += cmbFilterMethod_SelectedIndexChanged;
+            txtSearchStudent.TextChanged -= txtSearchStudent_TextChanged; txtSearchStudent.TextChanged += txtSearchStudent_TextChanged;
+            dgvToVerify.SelectionChanged -= dgvToVerify_SelectionChanged; dgvToVerify.SelectionChanged += dgvToVerify_SelectionChanged;
+            btnVerify.Click -= btnVerifyAndIssue_Click; btnVerify.Click += btnVerifyAndIssue_Click;
+            btnReject.Click -= btnReject_Click; btnReject.Click += btnReject_Click;
+            btnDashboard.Click -= btnDashboard_Click; btnDashboard.Click += btnDashboard_Click;
+            btnStudent.Click -= btnStudent_Click; btnStudent.Click += btnStudent_Click;
+            btnRecordPayment.Click -= btnRecordPayment_Click; btnRecordPayment.Click += btnRecordPayment_Click;
+            btnToVerify.Click -= btnToVerify_Click; btnToVerify.Click += btnToVerify_Click;
+            btnReceipts.Click -= btnReceipts_Click; btnReceipts.Click += btnReceipts_Click;
+            btnReport.Click -= btnReport_Click; btnReport.Click += btnReport_Click;
         }
         private void CashierToVerify_Load(object sender, EventArgs e)
         {
             LoadData();
         }
-        private void SetupGrid()
-        {
-            DataGridView g = dgvToVerify;
-            g.AutoGenerateColumns = false;
-            g.Columns.Clear();
-            g.AllowUserToAddRows = false;           // tinatanggal ang "*" row
-            g.AllowUserToDeleteRows = false;
-            g.ReadOnly = true;
-            g.MultiSelect = false;
-            g.RowHeadersVisible = false;
-            g.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            g.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-
-            g.Columns.Add(new DataGridViewTextBoxColumn { Name = "PaymentID", DataPropertyName = "PaymentID", Visible = false });
-            g.Columns.Add(new DataGridViewTextBoxColumn { Name = "Student", HeaderText = "Student", DataPropertyName = "Student", FillWeight = 110 });
-            g.Columns.Add(new DataGridViewTextBoxColumn { Name = "Payment", HeaderText = "Payment", DataPropertyName = "Payment", FillWeight = 120 });
-            g.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = "Amount",
-                HeaderText = "Amount",
-                DataPropertyName = "Amount",
-                FillWeight = 80,
-                DefaultCellStyle = new DataGridViewCellStyle { Format = "₱#,##0.00", Alignment = DataGridViewContentAlignment.MiddleRight }
-            });
-
-            g.SelectionChanged += (s, e) => { if (!loading) ShowDetails(); };
-        }
-
         private void LoadData()
         {
-
             try
             {
-                loading = true;
-                int total;
-                DataTable dt = CashierData.SearchPending(txtSearch.Text.Trim(), currentPage, PageSize, out total);
-                int pages = CashierData.Pages(total, PageSize);
-                if (currentPage > pages)
-                {
-                    currentPage = pages;
-                    dt = CashierData.SearchPending(txtSearch.Text.Trim(), currentPage, PageSize, out total);
-                }
-
-                dgvToVerify.DataSource = dt;
-                if (dgvToVerify.Rows.Count > 0) dgvToVerify.CurrentCell = dgvToVerify.Rows[0].Cells["Student"];
-                loading = false;
-
-                if (btnPageNo != null) btnPageNo.Text = currentPage.ToString();
-                if (btnPrevPage != null) btnPrevPage.Enabled = currentPage > 1;
-                if (btnNextPage != null) btnNextPage.Enabled = currentPage < pages;
-
+                DataTable t = Db.Query(@"
+                    SELECT p.PaymentId, p.ReceiptNo AS [OR No], v.FullName AS [Student], p.Method,
+                           ISNULL(p.ReferenceNo, '—') AS [Reference no], p.Amount,
+                           FORMAT(p.RecordedAt, 'MMM d, yyyy h:mm tt') AS [Submitted]
+                    FROM dbo.Payments p
+                    JOIN dbo.vEnrollmentList v ON v.EnrollmentId = p.EnrollmentId
+                    WHERE p.Status = 'For Verification'
+                    ORDER BY p.RecordedAt");
+                pager.SetData(t);
+                ApplyFilter();
                 ShowDetails();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error: " + ex.Message);
             }
-            finally
+        }
+
+        private void ApplyFilter()
+        {
+            if (pager == null) return;
+            string method = cmbFilterMethod.SelectedIndex > 0 ? "Method = '" + cmbFilterMethod.Text + "'" : "";
+
+            string k = txtSearchStudent.Text;
+            if (k == SearchPlaceholder) k = "";   // ★ BAGO: placeholder lang ito → ipakita agad lahat
+            string search = Ui.LikeAny(k, "OR No", "Student", "Reference no");   // ★ BINAGO: k na ang ginagamit
+
+            pager.SetFilter(Ui.And(method, search));
+        }
+
+        private void cmbFilterMethod_SelectedIndexChanged(object sender, EventArgs e) { ApplyFilter(); }
+        private void txtSearchStudent_TextChanged(object sender, EventArgs e) { ApplyFilter(); }
+        private void dgvToVerify_SelectionChanged(object sender, EventArgs e) { ShowDetails(); }
+
+        private void txtSearchStudent_Enter(object sender, EventArgs e)
+        {
+            if (txtSearchStudent.Text == SearchPlaceholder)
             {
-                loading = false;
+                txtSearchStudent.Text = "";
+                txtSearchStudent.ForeColor = Color.Black;
             }
         }
+
+        // ★ BAGO: pag-alis sa search box na walang laman, babalik ang placeholder
+        private void txtSearchStudent_Leave(object sender, EventArgs e)
+        {
+            if (txtSearchStudent.Text.Trim() == "")
+            {
+                txtSearchStudent.Text = SearchPlaceholder;
+                txtSearchStudent.ForeColor = Color.Gray;
+            }
+        }
+
+        // Payment details (kanang panel)
+        private void ShowDetails()
+        {
+            if (pager == null) return;
+            DataRow row = pager.CurrentRow();
+            selectedPaymentId = row == null ? 0 : Convert.ToInt32(row["PaymentId"]);
+
+            if (selectedPaymentId == 0)
+            {
+                lblStudentVal.Text = "—";
+                lblGradeSectionVal.Text = "—";
+                lblMethodVal.Text = "—";
+                Ui.SetText(this, "—", "lblReferenceVal", "lblReferenceNoVal", "lblRefNoVal");
+                lblAmountVal.Text = "0.00";
+                lblBalanceNowVal.Text = "0.00";
+                txtReceiptNo.Text = "";
+                return;
+            }
+
+            DataTable t = Db.Query(@"
+                SELECT v.FullName, v.StudentNo, v.Grade, v.SectionName, v.Balance, p.Method, p.ReferenceNo, p.Amount, p.ReceiptNo
+                FROM dbo.Payments p JOIN dbo.vStudentAccounts v ON v.EnrollmentId = p.EnrollmentId
+                WHERE p.PaymentId = @id", Db.P("@id", selectedPaymentId));
+            if (t.Rows.Count == 0) return;
+            DataRow r = t.Rows[0];
+
+            lblStudentVal.Text = Db.Str(r["FullName"]) + " (" + r["StudentNo"] + ")";
+            lblGradeSectionVal.Text = "Grade " + r["Grade"] + " — " + Db.Str(r["SectionName"]);
+            lblMethodVal.Text = Db.Str(r["Method"]);
+            string reference = Db.Str(r["ReferenceNo"]) == "" ? "—" : Db.Str(r["ReferenceNo"]);
+            Ui.SetText(this, reference, "lblReferenceVal", "lblReferenceNoVal", "lblRefNoVal");
+            lblAmountVal.Text = Db.Dec(r["Amount"]).ToString("N2");
+            lblBalanceNowVal.Text = Db.Dec(r["Balance"]).ToString("N2");
+            txtReceiptNo.Text = Db.Str(r["ReceiptNo"]);
+        }
+
+       
         private void label21_Click(object sender, EventArgs e)
         {
 
@@ -116,7 +146,7 @@ namespace Enrollment_System
 
         private void btnToVerify_Click(object sender, EventArgs e)
         {
-
+            LoadData();
         }
 
         private void panel4_Paint(object sender, PaintEventArgs e)
@@ -124,15 +154,11 @@ namespace Enrollment_System
 
         }
 
-        private void txtSearch_TextChanged(object sender, EventArgs e)
-        {
-            currentPage = 1;
-            LoadData();
-        }
+       
 
         private void dgvToVerify_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (!loading) ShowDetails();
+            ShowDetails();
         }
 
         // ---------- Payment details (kanang panel) ----------
@@ -142,114 +168,49 @@ namespace Enrollment_System
             return Convert.ToInt32(dgvToVerify.CurrentRow.Cells["PaymentID"].Value);
         }
 
-        private void ShowDetails()
-        {
-            int id = SelectedPaymentId();
-            DataRow r = id > 0 ? CashierData.GetPaymentInfo(id) : null;
-
-            if (r == null)
-            {
-                lblStudentName.Text = "-";
-                lblMethod.Text = "-";
-                lblReceiptNo.Text = "-";
-                lblAmount.Text = CashierData.Peso(0);
-                lblBalanceNow.Text = CashierData.Peso(0);
-                btnVerifyAndIssue.Enabled = false;
-                btnReject.Enabled = false;
-                return;
-            }
-
-            lblStudentName.Text = Convert.ToString(r["StudentName"]);
-            lblMethod.Text = Convert.ToString(r["Method"]);
-            lblReceiptNo.Text = id.ToString("D6");                       // ito ang receipt no. na ilalabas
-            lblAmount.Text = CashierData.Peso(Convert.ToDecimal(r["Amount"]));
-            lblBalanceNow.Text = CashierData.Peso(r["Balance"] == DBNull.Value ? 0 : Convert.ToDecimal(r["Balance"]));
-            btnVerifyAndIssue.Enabled = true;
-            btnReject.Enabled = true;
-        }
-
+        
         private void btnVerifyAndIssue_Click(object sender, EventArgs e)
         {
-            int id = SelectedPaymentId();
-            if (id == 0) { MessageBox.Show("Pumili muna ng payment sa listahan.", "To verify"); return; }
-
-            string name = lblStudentName.Text;
-            if (MessageBox.Show("I-verify ang bayad ni " + name + " na " + lblAmount.Text + " at mag-issue ng resibo?",
-                "Verify payment", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-
-            string error;
-            string receiptNo = CashierData.VerifyPayment(id, out error);
-            if (receiptNo == null)
+            if (selectedPaymentId == 0) { MessageBox.Show("Please select a payment from the list."); return; }
+            if (MessageBox.Show("Verify this payment (OR " + txtReceiptNo.Text + ")?", "Verify",
+                                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            try
             {
-                MessageBox.Show(error, "Hindi ma-verify", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+                int id = selectedPaymentId;
+                Db.Exec("EXEC dbo.usp_VerifyPayment @id, @by", Db.P("@id", id), Db.P("@by", Session.Display));
 
-            MessageBox.Show("Na-verify na ang bayad ni " + name + "!\n\nReceipt no.: " + receiptNo,
-                "Receipt issued", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            LoadData();
+                if (MessageBox.Show("Payment verified! The student's account has been updated.\n\nPrint the Official Receipt?", "Verified",
+                                    MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                    Printer.PrintLines("OFFICIAL RECEIPT", StudentInfo.ReceiptLines(id));
+                LoadData();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
         }
 
         private void btnReject_Click(object sender, EventArgs e)
         {
-            int id = SelectedPaymentId();
-            if (id == 0) { MessageBox.Show("Pumili muna ng payment sa listahan.", "To verify"); return; }
-
-            string reason = AskReason();
-            if (reason == null) return;                                   // Cancel
-            if (reason.Length == 0)
+            if (selectedPaymentId == 0) { MessageBox.Show("Please select a payment from the list."); return; }
+            string reason = Ui.Prompt("Reject payment", "Reason for rejection:", "");
+            if (string.IsNullOrWhiteSpace(reason)) return;
+            try
             {
-                MessageBox.Show("Kailangan ng dahilan para i-reject ang bayad.", "Reject payment", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                Db.Exec(@"UPDATE dbo.Payments SET Status = 'Rejected', RejectReason = @r, VerifiedBy = @by, VerifiedAt = GETDATE()
+                          WHERE PaymentId = @id AND Status = 'For Verification'",
+                        Db.P("@r", reason), Db.P("@by", Session.Display), Db.P("@id", selectedPaymentId));
+                MessageBox.Show("Payment has been rejected.", "Rejected");
+                LoadData();
             }
-
-            string error;
-            if (!CashierData.RejectPayment(id, reason, out error))
+            catch (Exception ex)
             {
-                MessageBox.Show(error, "Hindi ma-reject", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            MessageBox.Show("Na-reject ang bayad ni " + lblStudentName.Text + ".", "Rejected", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            LoadData();
-        }
-        private string AskReason()
-        {
-            using (Form f = new Form())
-            {
-                f.Text = "Reject payment";
-                f.Width = 420;
-                f.Height = 190;
-                f.StartPosition = FormStartPosition.CenterParent;
-                f.FormBorderStyle = FormBorderStyle.FixedDialog;
-                f.MaximizeBox = false;
-                f.MinimizeBox = false;
-
-                Label l = new Label(); l.Text = "Dahilan ng pag-reject:"; l.Left = 15; l.Top = 15; l.Width = 370;
-                TextBox t = new TextBox(); t.Left = 15; t.Top = 45; t.Width = 370;
-                Button ok = new Button(); ok.Text = "OK"; ok.Left = 215; ok.Top = 85; ok.Width = 80; ok.DialogResult = DialogResult.OK;
-                Button cancel = new Button(); cancel.Text = "Cancel"; cancel.Left = 305; cancel.Top = 85; cancel.Width = 80; cancel.DialogResult = DialogResult.Cancel;
-
-                f.Controls.Add(l);
-                f.Controls.Add(t);
-                f.Controls.Add(ok);
-                f.Controls.Add(cancel);
-                f.AcceptButton = ok;
-                f.CancelButton = cancel;
-
-                return f.ShowDialog(this) == DialogResult.OK ? t.Text.Trim() : null;
+                MessageBox.Show("Error: " + ex.Message);
             }
         }
+        
 
-        private Button FindButton(params string[] names)
-        {
-            foreach (string n in names)
-            {
-                Control[] c = Controls.Find(n, true);
-                if (c.Length > 0 && c[0] is Button) return (Button)c[0];
-            }
-            return null;
-        }
-
+       
         private void CashierToVerify_Load_1(object sender, EventArgs e)
         {
 
@@ -264,5 +225,31 @@ namespace Enrollment_System
         {
 
         }
+
+        private void btnDashboard_Click(object sender, EventArgs e)
+        {
+            Nav.Go(this, new CashierEnrollmentDashboard());
+        }
+
+        private void btnStudent_Click(object sender, EventArgs e)
+        {
+            Nav.Go(this, new CashierStudentManagemen());
+        }
+
+        private void btnRecordPayment_Click(object sender, EventArgs e)
+        {
+            Nav.Go(this, new CahierRecordPayment());
+        }
+
+        private void btnReceipts_Click(object sender, EventArgs e)
+        {
+            Nav.Go(this, new CashierReceipts());
+        }
+
+        private void btnReport_Click(object sender, EventArgs e)
+        {
+            Nav.Go(this, new CashierReports());
+        }
+
     }
 }

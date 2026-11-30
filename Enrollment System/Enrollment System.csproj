@@ -33,7 +33,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System" />
+    <Reference Include="System">
+      <HintPath>..\..\..\..\..\..\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.dll</HintPath>
+    </Reference>
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -46,6 +48,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AppConnection.cs" />
+    <Compile Include="Billing.cs" />
     <Compile Include="CahierRecordPayment.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -60,6 +64,18 @@
       <DependentUpon>CashierEnrollmentDashboard.cs</DependentUpon>
     </Compile>
     <Compile Include="CashierNav.cs" />
+    <Compile Include="CashierReceipts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CashierReceipts.Designer.cs">
+      <DependentUpon>CashierReceipts.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CashierReports.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CashierReports.Designer.cs">
+      <DependentUpon>CashierReports.cs</DependentUpon>
+    </Compile>
     <Compile Include="CashierStudentManagemen.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -79,20 +95,42 @@
       <DependentUpon>CreateNewPasswordForm.cs</DependentUpon>
     </Compile>
     <Compile Include="DatabaseConnection.cs" />
+    <Compile Include="DB.cs" />
     <Compile Include="EnrollmentDashboard.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="EnrollmentDashboard.Designer.cs">
       <DependentUpon>EnrollmentDashboard.cs</DependentUpon>
     </Compile>
+    <Compile Include="GridPager.cs" />
     <Compile Include="LogInForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="LogInForm.Designer.cs">
       <DependentUpon>LogInForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Nav.cs" />
+    <Compile Include="Printer.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RegisrtrarReports.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RegisrtrarReports.Designer.cs">
+      <DependentUpon>RegisrtrarReports.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RegistarEnrollment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RegistarEnrollment.Designer.cs">
+      <DependentUpon>RegistarEnrollment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RegistrarAssessment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RegistrarAssessment.Designer.cs">
+      <DependentUpon>RegistrarAssessment.cs</DependentUpon>
+    </Compile>
     <Compile Include="RegistrarData.cs" />
     <Compile Include="RegistrarPayments.cs">
       <SubType>Form</SubType>
@@ -126,11 +164,19 @@
     <Compile Include="StudentEnrollmentDashboard.Designer.cs">
       <DependentUpon>StudentEnrollmentDashboard.cs</DependentUpon>
     </Compile>
+    <Compile Include="StudentInfo.cs" />
+    <Compile Include="Ui.cs" />
     <EmbeddedResource Include="CahierRecordPayment.resx">
       <DependentUpon>CahierRecordPayment.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CashierEnrollmentDashboard.resx">
       <DependentUpon>CashierEnrollmentDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CashierReceipts.resx">
+      <DependentUpon>CashierReceipts.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CashierReports.resx">
+      <DependentUpon>CashierReports.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CashierStudentManagemen.resx">
       <DependentUpon>CashierStudentManagemen.cs</DependentUpon>
@@ -157,6 +203,15 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="RegisrtrarReports.resx">
+      <DependentUpon>RegisrtrarReports.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RegistarEnrollment.resx">
+      <DependentUpon>RegistarEnrollment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RegistrarAssessment.resx">
+      <DependentUpon>RegistrarAssessment.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="RegistrarPayments.resx">
       <DependentUpon>RegistrarPayments.cs</DependentUpon>
     </EmbeddedResource>
@@ -244,6 +299,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\download %288%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\download %2825%29.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

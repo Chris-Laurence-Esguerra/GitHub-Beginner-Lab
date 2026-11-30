@@ -1,97 +1,112 @@
 ﻿using System;
+using System.Data;
 using System.Data.SqlClient;
+using System.Drawing;
 using System.Windows.Forms;
+using static Enrollment_System.DB;
 
 namespace Enrollment_System
 {
     public partial class LogInForm : Form
     {
-        private string connectionString = @"Data Source=ITTCHAN-PC\SQLEXPRESS;Initial Catalog=EnrollmentDB;Integrated Security=True"; public LogInForm()
+        private Button btnShowPassword;
+       
+        public LogInForm()
         {
             InitializeComponent();
-            VisibleChanged += (s, e) =>
-            {
-                if (Visible)
-                {
-                    txtbPassword.Clear();
-                    txtbUsername.Focus();
-                }
-            };
+            txtbPassword.Multiline = false;
+            txtbPassword.AutoSize = false;               // para puwedeng baguhin ang taas
+            txtbPassword.Size = txtbUsername.Size;       // kapareho ng Username box
+            txtbPassword.PasswordChar = '\0';
+            txtbPassword.UseSystemPasswordChar = true;
+            AddEyeButton();
+
+            // ikonekta ang events (may -= para hindi madoble kung naka-connect na sa Designer)
+            btnLogin.Click -= btnLogin_Click; btnLogin.Click += btnLogin_Click;
+            btnCancel.Click -= btnCancel_Click_1; btnCancel.Click += btnCancel_Click_1;
+            lnklbForgotPassword.LinkClicked -= lnklbForgotPassword_LinkClicked; lnklbForgotPassword.LinkClicked += lnklbForgotPassword_LinkClicked;
+            txtbPassword.KeyDown -= txtbPassword_KeyDown; txtbPassword.KeyDown += txtbPassword_KeyDown;
         }
 
+        // ---------------- Eye button ----------------
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wp, IntPtr lp);
+
+        private void AddEyeButton()
+        {
+            // itago ang lumang eye icon galing Designer (kung meron)
+            Control[] old = Controls.Find("pictureBox3", true);
+            if (old.Length > 0) old[0].Visible = false;
+
+            btnShowPassword = new Button();
+            btnShowPassword.Text = "👁";
+            btnShowPassword.Font = new Font("Segoe UI Emoji", 9f);
+            btnShowPassword.FlatStyle = FlatStyle.Flat;
+            btnShowPassword.FlatAppearance.BorderSize = 0;
+            btnShowPassword.FlatAppearance.MouseOverBackColor = txtbPassword.BackColor;
+            btnShowPassword.FlatAppearance.MouseDownBackColor = txtbPassword.BackColor;
+            btnShowPassword.BackColor = txtbPassword.BackColor;
+            btnShowPassword.Cursor = Cursors.Hand;
+            btnShowPassword.TabStop = false;
+            btnShowPassword.Width = 30;
+            btnShowPassword.Dock = DockStyle.Right;
+
+            txtbPassword.Controls.Add(btnShowPassword);   // sa LOOB ng textbox
+
+            // para hindi matakpan ng button ang tinatype
+            SendMessage(txtbPassword.Handle, 0xD3, (IntPtr)2, (IntPtr)(btnShowPassword.Width << 16));
+
+            btnShowPassword.Click -= pictureBox3_Click;
+            btnShowPassword.Click += pictureBox3_Click;
+
+        }
         private void btnLogin_Click(object sender, EventArgs e)
         {
             string username = txtbUsername.Text.Trim();
-            string password = txtbPassword.Text.Trim();
+            string password = txtbPassword.Text;
 
-            if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+            if (username == "" || password == "")
             {
-                MessageBox.Show("Please enter both username and password.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please enter both username and password.", "Login", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             try
             {
-                string role = null;
+                DataTable t = Db.Query(
+                    "SELECT Username, FullName, Role FROM dbo.Users WHERE Username = @u AND PasswordHash = @p",
+                    Db.P("@u", username), Db.P("@p", Db.Hash(password)));
 
-                using (SqlConnection conn = new SqlConnection(connectionString))
-                {
-                    conn.Open();
-                    string query = "SELECT Role FROM Users WHERE Username = @username AND Password = @password";
-
-                    using (SqlCommand cmd = new SqlCommand(query, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@username", username);
-                        cmd.Parameters.AddWithValue("@password", password);
-
-                        object result = cmd.ExecuteScalar();
-                        if (result != null) role = result.ToString().Trim();
-                    }
-                }
-
-                if (role == null)
+                if (t.Rows.Count == 0)
                 {
                     MessageBox.Show("Invalid username or password. Please try again.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     txtbPassword.Clear();
-                    txtbUsername.Focus();
+                    txtbPassword.Focus();
                     return;
                 }
 
-                Form next = null;
+                Session.Username = Db.Str(t.Rows[0]["Username"]);
+                Session.FullName = Db.Str(t.Rows[0]["FullName"]);
+                Session.Role = Db.Str(t.Rows[0]["Role"]);
 
-                switch (role.ToLower())
-                {
-                    case "admin":
-                    case "registrar":
-                        // Walang hiwalay na AdminDashboard, kaya ang Registrar dashboard ang bubuksan para sa Admin at Registrar
-                        MessageBox.Show("Login Successful! Welcome, " + role + ".", "Access Granted", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        next = new RegistrarEnrollmentDashboard(username);
-                        break;
-
-                    case "cashier":
-                        MessageBox.Show("Login Successful! Welcome, Cashier.", "Access Granted", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        next = new CashierEnrollmentDashboard(username);
-                        break;
-
-                    case "student":
-                        MessageBox.Show("Login Successful! Welcome, Student.", "Access Granted", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        next = new StudentEnrollmentDashboard(username);
-                        break;
-
-                    default:
-                        MessageBox.Show("Walang form para sa role na: " + role, "Login", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        return;
-                }
-
-                next.Show();
-                this.Hide();      // naka-hide lang ang login form (ito ang main form); ibinabalik ito ng Log out
+                MessageBox.Show("Login successful! Welcome, " + Session.Display + " (" + Session.Role + ").",
+                                "Access granted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Nav.OpenDashboard(this, Session.Role);
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Database Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-    
+        private void txtbPassword_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                btnLogin_Click(sender, e);
+            }
+        }
+
 
         private void btnCancel_Click_1(object sender, EventArgs e)
         {
@@ -103,11 +118,13 @@ namespace Enrollment_System
 
         private void lnklbForgotPassword_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            CreateNewPasswordForm forgotPasswordForm = new CreateNewPasswordForm();
-
-            // Ipakita ang form at i-hide muna ang Login Form
-            forgotPasswordForm.Show();
-            this.Hide();
+            using (CreateNewPasswordForm f = new CreateNewPasswordForm())
+            {
+                f.StartPosition = FormStartPosition.CenterScreen;
+                Hide();
+                f.ShowDialog();
+                Show();
+            }
         }
 
         private void LogInForm_Load(object sender, EventArgs e)
@@ -118,6 +135,21 @@ namespace Enrollment_System
         private void label4_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void pictureBox3_Click(object sender, EventArgs e)
+        {
+            txtbPassword.UseSystemPasswordChar = !txtbPassword.UseSystemPasswordChar;
+            btnShowPassword.Text = txtbPassword.UseSystemPasswordChar ? "👁" : "🙈";
+            txtbPassword.Focus();
+            txtbPassword.SelectionStart = txtbPassword.Text.Length;
+        }
+        public void ResetFields()
+        {
+            txtbPassword.Clear();
+            txtbPassword.UseSystemPasswordChar = true;
+            if (btnShowPassword != null) btnShowPassword.Text = "👁";
+            txtbUsername.Focus();
         }
     }
 }

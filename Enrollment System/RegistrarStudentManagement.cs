@@ -1,246 +1,162 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Drawing;   // ★ BAGO: para sa Color
 using System.Windows.Forms;
 
 namespace Enrollment_System
 {
     public partial class RegistrarStudentManagement : Form
     {
-        public string loggedInUser;
-        private int currentPage = 1;
-        private const int PageSize = 8;
+        private GridPager pager;
+        private const string SearchPlaceholder = "Search name, Student ID., LRN";
 
-        private DataGridView Grid { get { return dataGridViewRegistrarStudents; } }
 
         public RegistrarStudentManagement() : this(null) { }
 
         public RegistrarStudentManagement(string username)
         {
             InitializeComponent();
-            loggedInUser = username;
+            Session.Remember(username);
+            Nav.Setup(this);
 
-            // filters
-            cmbFilterGrade.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbFilterGrade.Items.Clear();
-            cmbFilterGrade.Items.AddRange(new object[] { "All grades", "Grade 7", "Grade 8", "Grade 9", "Grade 10" });
-            cmbFilterGrade.SelectedIndex = 0;
+            pager = new GridPager(this, dataGridViewRegistrarStudents, 10);   // btnNextPage / btnPrevPage
 
-            cmbFilterStatus.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbFilterStatus.Items.Clear();
-            cmbFilterStatus.Items.AddRange(new object[] { "All status", "Pending", "Enrolled", "Rejected" });
-            cmbFilterStatus.SelectedIndex = 0;
+            Ui.Combo(cmbFilterGrade, "All grades", "Grade 7", "Grade 8", "Grade 9", "Grade 10");
+            Ui.Combo(cmbFilterType, "All Type", "New enrollment", "Returnee", "Transferee");
+            Ui.Combo(cmbFilterStatus, "All status", "Pending", "Assessed", "Reserved", "Enrolled", "Rejected");
 
-            SetupGrid();
+            txtSearchStudent.Text = SearchPlaceholder;
+            txtSearchStudent.ForeColor = Color.Gray;
 
-            // may -= para hindi magdoble kung na-wire na sa designer
-            txtSearchStudent.TextChanged -= txtSearchStudent_TextChanged; txtSearchStudent.TextChanged += txtSearchStudent_TextChanged;
+            // ikonekta ang events
+            this.Load -= RegistrarStudentManagement_Load; this.Load += RegistrarStudentManagement_Load;
             cmbFilterGrade.SelectedIndexChanged -= cmbFilterGrade_SelectedIndexChanged; cmbFilterGrade.SelectedIndexChanged += cmbFilterGrade_SelectedIndexChanged;
+            cmbFilterType.SelectedIndexChanged -= cmbFilterType_SelectedIndexChanged; cmbFilterType.SelectedIndexChanged += cmbFilterType_SelectedIndexChanged;
             cmbFilterStatus.SelectedIndexChanged -= cmbFilterStatus_SelectedIndexChanged; cmbFilterStatus.SelectedIndexChanged += cmbFilterStatus_SelectedIndexChanged;
-            btnPrevPage.Click -= btnPrevPage_Click; btnPrevPage.Click += btnPrevPage_Click;
-            btnNextPage.Click -= btnNextPage_Click; btnNextPage.Click += btnNextPage_Click;
-            btnAddStudent.Click -= btnAddStudent_Click; btnAddStudent.Click += btnAddStudent_Click;
-
-            // Sidebar: Dashboard, Student, Enrollment, Assessment, Payment, Receipts, Report, Log out
-            RegistrarNav.Wire(this, loggedInUser);
-
-            Load -= RegistrarStudentManagement_Load;
-            Load += RegistrarStudentManagement_Load;
+            txtSearchStudent.TextChanged -= txtSearchStudent_TextChanged; txtSearchStudent.TextChanged += txtSearchStudent_TextChanged;
+            dataGridViewRegistrarStudents.CellContentClick -= dataGridViewRegistrarStudents_CellContentClick;
+            dataGridViewRegistrarStudents.CellContentClick += dataGridViewRegistrarStudents_CellContentClick;
+            btnDashboard.Click -= btnDashboard_Click; btnDashboard.Click += btnDashboard_Click;
+            btnStudent.Click -= btnStudent_Click; btnStudent.Click += btnStudent_Click;
+            btnEnrollment.Click -= btnEnrollment_Click; btnEnrollment.Click += btnEnrollment_Click;
+            btnAssessment.Click -= btnAssessment_Click; btnAssessment.Click += btnAssessment_Click;
+            btnReport.Click -= btnReport_Click; btnReport.Click += btnReport_Click;
         }
 
         private void RegistrarStudentManagement_Load(object sender, EventArgs e)
         {
             LoadStudents();
         }
-        private void SetupGrid()
-        {
-            DataGridView g = Grid;
-            g.AutoGenerateColumns = false;
-            g.Columns.Clear();                      // tinatanggal ang columns na ginawa sa designer
-            g.AllowUserToAddRows = false;           // tinatanggal ang "*" row
-            g.AllowUserToDeleteRows = false;
-            g.ReadOnly = true;
-            g.MultiSelect = false;
-            g.RowHeadersVisible = false;
-            g.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            g.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-
-            g.Columns.Add(new DataGridViewTextBoxColumn { Name = "colNo", HeaderText = "Student no.", DataPropertyName = "StudentNo", FillWeight = 80 });
-            g.Columns.Add(new DataGridViewTextBoxColumn { Name = "colName", HeaderText = "Name", DataPropertyName = "Name", FillWeight = 130 });
-            g.Columns.Add(new DataGridViewTextBoxColumn { Name = "colGrade", HeaderText = "Grade", DataPropertyName = "Grade", FillWeight = 45 });
-            g.Columns.Add(new DataGridViewTextBoxColumn { Name = "colSection", HeaderText = "Section", DataPropertyName = "Section", FillWeight = 70 });
-            g.Columns.Add(new DataGridViewTextBoxColumn { Name = "colStatus", HeaderText = "Status", DataPropertyName = "Status", FillWeight = 65 });
-            g.Columns.Add(Btn("colApprove", "Actions", "Approve"));
-            g.Columns.Add(Btn("colReject", "", "Reject"));
-            g.Columns.Add(Btn("colDelete", "", "Delete"));
-
-            // kulay ng Status
-            Font bold = new Font(g.Font, FontStyle.Bold);
-            g.CellFormatting += (s, e) =>
-            {
-                if (e.RowIndex >= 0 && g.Columns[e.ColumnIndex].Name == "colStatus" && e.Value != null)
-                {
-                    string v = e.Value.ToString();
-                    e.CellStyle.ForeColor = v == "Enrolled" ? Color.SeaGreen : (v == "Rejected" ? Color.Firebrick : Color.DarkOrange);
-                    e.CellStyle.Font = bold;
-                }
-            };
-
-            g.CellContentClick += Grid_CellContentClick;
-        }
-        private DataGridViewButtonColumn Btn(string name, string header, string text)
-        {
-            DataGridViewButtonColumn b = new DataGridViewButtonColumn();
-            b.Name = name;
-            b.HeaderText = header;
-            b.Text = text;
-            b.UseColumnTextForButtonValue = true;
-            b.FlatStyle = FlatStyle.Popup;
-            b.FillWeight = 50;
-            return b;
-        }
-
         private void LoadStudents()
         {
             try
             {
-                int grade = 0;
-                if (cmbFilterGrade.SelectedIndex > 0) grade = cmbFilterGrade.SelectedIndex + 6;   // Grade 7 = index 1
+                DataTable t = Db.Query(@"
+                    SELECT EnrollmentId, StudentNo AS [Student No], FullName AS [Name], Grade,
+                           SectionName AS [Section], EnrollmentType AS [Type], Status, DateEnrolled AS [Date Enrolled]
+                    FROM dbo.vEnrollmentList
+                    WHERE SchoolYearId = @sy
+                    ORDER BY EnrollmentId DESC", Db.P("@sy", Db.SchoolYearId));
 
-                int total;
-                DataTable dt = RegistrarData.SearchStudents(txtSearchStudent.Text.Trim(), grade, cmbFilterStatus.Text, currentPage, PageSize, out total);
-                int pages = RegistrarData.Pages(total, PageSize);
-                if (currentPage > pages)
-                {
-                    currentPage = pages;
-                    dt = RegistrarData.SearchStudents(txtSearchStudent.Text.Trim(), grade, cmbFilterStatus.Text, currentPage, PageSize, out total);
-                }
-
-                Grid.DataSource = dt;
-                btnPage1.Text = currentPage.ToString();
-                btnPrevPage.Enabled = currentPage > 1;
-                btnNextPage.Enabled = currentPage < pages;
+                pager.SetData(t);
+                Ui.AddButton(dataGridViewRegistrarStudents, "colView", "View", "Actions");
+                ApplyFilter();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error: " + ex.Message, "Student Management");
+                MessageBox.Show("Error: " + ex.Message);
             }
         }
 
-        // ---------- Approve / Reject / Delete ----------
-        private void Grid_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void ApplyFilter()
         {
-            if (e.RowIndex < 0) return;
+            if (pager == null) return;
+            string grade = cmbFilterGrade.SelectedIndex > 0 ? "Grade = " + (cmbFilterGrade.SelectedIndex + 6) : "";
+            string type = cmbFilterType.SelectedIndex > 0 ? "[Type] = '" + cmbFilterType.Text + "'" : "";
+            string status = cmbFilterStatus.SelectedIndex > 0 ? "Status = '" + cmbFilterStatus.Text + "'" : "";
 
-            string col = Grid.Columns[e.ColumnIndex].Name;
-            if (col != "colApprove" && col != "colReject" && col != "colDelete") return;
+            string k = txtSearchStudent.Text;
+            if (k == SearchPlaceholder) k = "";   // ★ BAGO: placeholder lang ito → ipakita agad lahat ng students
+            string search = Ui.LikeAny(k, "Student No", "Name", "Section");   // ★ BINAGO: k na ang ginagamit
 
-            DataGridViewRow row = Grid.Rows[e.RowIndex];
-            string no = Convert.ToString(row.Cells["colNo"].Value);
-            string name = Convert.ToString(row.Cells["colName"].Value);
-            string status = Convert.ToString(row.Cells["colStatus"].Value);
-            string error;
+            pager.SetFilter(Ui.And(grade, type, status, search));
+        }
 
-            // APPROVE
-            if (col == "colApprove")
+        private void cmbFilterGrade_SelectedIndexChanged(object sender, EventArgs e) { ApplyFilter(); }
+        private void cmbFilterType_SelectedIndexChanged(object sender, EventArgs e) { ApplyFilter(); }
+        private void cmbFilterStatus_SelectedIndexChanged(object sender, EventArgs e) { ApplyFilter(); }
+        private void txtSearchStudent_TextChanged(object sender, EventArgs e) { ApplyFilter(); }
+
+        private void txtSearchStudent_Enter(object sender, EventArgs e)
+        {
+            if (txtSearchStudent.Text == SearchPlaceholder)
             {
-                if (status == "Enrolled")
-                {
-                    MessageBox.Show(name + " ay Enrolled na.", "Approve", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    return;
-                }
-                if (MessageBox.Show("I-approve ang enrollment ni " + name + "?", "Approve", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-
-                if (!RegistrarData.ApproveStudent(no, out error))
-                {
-                    MessageBox.Show(error, "Hindi ma-approve", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-                LoadStudents();
+                txtSearchStudent.Text = "";
+                txtSearchStudent.ForeColor = Color.Black;
             }
+        }
 
-            // REJECT
-            if (col == "colReject")
+        // ★ BAGO: pag-alis sa search box na walang laman, babalik ang placeholder
+        private void txtSearchStudent_Leave(object sender, EventArgs e)
+        {
+            if (txtSearchStudent.Text.Trim() == "")
             {
-                if (status != "Pending")
-                {
-                    MessageBox.Show("Pending lang ang puwedeng i-reject.", "Reject", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    return;
-                }
-                string reason = RegistrarNav.AskText(this, "Reject enrollment", "Dahilan ng pag-reject:");
-                if (reason == null) return;
-                if (reason.Length == 0)
-                {
-                    MessageBox.Show("Kailangan ng dahilan para i-reject ang enrollment.", "Reject", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-                if (!RegistrarData.RejectStudent(no, reason, out error))
-                {
-                    MessageBox.Show(error, "Hindi ma-reject", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-                LoadStudents();
-            }
-
-            // DELETE
-            if (col == "colDelete")
-            {
-                if (MessageBox.Show("I-delete si " + name + " (" + no + ")? Hindi na ito mababawi.", "Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
-
-                if (!RegistrarData.DeleteStudent(no, out error))
-                {
-                    MessageBox.Show(error, "Hindi ma-delete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-                LoadStudents();
+                txtSearchStudent.Text = SearchPlaceholder;
+                txtSearchStudent.ForeColor = Color.Gray;
             }
         }
 
-        private void btnAddStudent_Click(object sender, EventArgs e)
-        {
-            using (NewEnrollmentForm f = new NewEnrollmentForm("Add student"))
-            {
-                if (f.ShowDialog(this) == DialogResult.OK)
-                {
-                    currentPage = 1;
-                    LoadStudents();
-                }
-            }
-        }
 
-        private void txtSearchStudent_TextChanged(object sender, EventArgs e)
-        {
-            currentPage = 1;
-            LoadStudents();
-        }
 
-        private void cmbFilterGrade_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            currentPage = 1;
-            LoadStudents();
-        }
 
-        private void cmbFilterStatus_SelectedIndexChanged(object sender, EventArgs e)
-        {
 
-            currentPage = 1;
-            LoadStudents();
-        }
+
 
         private void btnPrevPage_Click(object sender, EventArgs e)
         {
-            if (currentPage > 1) { currentPage--; LoadStudents(); }
+            
         }
 
         private void btnNextPage_Click(object sender, EventArgs e)
         {
-            currentPage++;
+            
             LoadStudents();
+        }
+
+        private void btnDashboard_Click(object sender, EventArgs e)
+        {
+            Nav.Go(this, new RegistrarEnrollmentDashboard());
+        }
+
+        private void btnStudent_Click(object sender, EventArgs e)
+        {
+            LoadStudents();   // nandito na — i-refresh lang
+        }
+
+        private void btnEnrollment_Click(object sender, EventArgs e)
+        {
+            Nav.Go(this, new RegistarEnrollment());
+        }
+
+        private void btnAssessment_Click(object sender, EventArgs e)
+        {
+            Nav.Go(this, new RegistrarAssessment());
+        }
+
+        private void btnReport_Click(object sender, EventArgs e)
+        {
+            Nav.Go(this, new RegisrtrarReports());
+        }
+
+        private void dataGridViewRegistrarStudents_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+            if (dataGridViewRegistrarStudents.Columns[e.ColumnIndex].Name != "colView") return;
+
+            DataRow r = pager.RowAt(e.RowIndex);
+            if (r == null) return;
+            int enrollmentId = Convert.ToInt32(r["EnrollmentId"]);
+            Ui.ShowLines("Student Information", StudentInfo.EnrollmentLines(enrollmentId));
         }
     }
 }

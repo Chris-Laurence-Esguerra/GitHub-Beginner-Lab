@@ -10,3 +10,6 @@
 /Enrollment System/obj
 /Try-Catch/.vs/Try-Catch.slnx
 /Enrollment System/.vs/Enrollment System.csproj.dtbcache.json
+/EnrollmentDB/obj/Debug
+/EnrollmentDB/Import Schema Logs
+*.user

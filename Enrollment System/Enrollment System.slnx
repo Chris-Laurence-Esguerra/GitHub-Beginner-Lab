@@ -1,3 +1,7 @@
 <Solution>
+  <Project Path="../EnrollmentDB/EnrollmentDB.sqlproj" Id="ddd4affe-49fa-4321-95a1-ab27713b80bd">
+    <Build />
+    <Deploy />
+  </Project>
   <Project Path="Enrollment System.csproj" Id="820c5607-31d0-4e97-b8fb-0bf016120a46" />
 </Solution>
